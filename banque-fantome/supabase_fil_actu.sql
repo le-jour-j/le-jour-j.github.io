@@ -235,3 +235,55 @@ from (values
    array['images/actu/2026-10-09-tournee-1.jpg', 'images/actu/2026-10-09-tournee-2.jpg', 'images/actu/2026-10-09-tournee-3.jpg'])
 ) as v(date_actu, titre, texte, images)
 where not exists (select 1 from actus a where a.titre = v.titre);
+
+-- 12. Photos triées dans les dossiers de projet CLEA du Drive (sous-dossiers PHOTOS), ajoutées à la
+--     demande de Jiiji (28/11 : « la mise à jour du site de la banque avec les nouvelles photos »).
+--     128 photos choisies par lui sur les planches numérotées, réduites à 1600 px, sans EXIF.
+--     Ajoutées aux actus du même jour, plus 4 nouvelles actus titrées du nom du dossier, sans texte.
+--     Jiiji : « Oui, hors de la lettre » : les nouvelles actus sont marquées déjà racontées (en_lettre_at),
+--     elles ne partent pas dans la lettre de la semaine.
+-- Fin de journée au Quadrilatère (2026-10-07) : 6 photos
+update actus set images = images || array['images/actu/2026-10-07-quadri-5.jpg', 'images/actu/2026-10-07-quadri-6.jpg', 'images/actu/2026-10-07-quadri-7.jpg', 'images/actu/2026-10-07-quadri-8.jpg', 'images/actu/2026-10-07-quadri-9.jpg', 'images/actu/2026-10-07-quadri-10.jpg']
+where id = '37959536-4e71-41f1-9496-f4d442639dac' and not ('images/actu/2026-10-07-quadri-5.jpg' = any(images));
+-- La mallette sort de la banque (2026-10-09) : 2 photos
+update actus set images = images || array['images/actu/2026-10-09-tournee-4.jpg', 'images/actu/2026-10-09-tournee-5.jpg']
+where id = 'a345c327-7408-4e20-bb5a-cfff7a7c5f1c' and not ('images/actu/2026-10-09-tournee-4.jpg' = any(images));
+-- Une forme bleue sur l'écran (2026-10-25) : 3 photos
+update actus set images = images || array['images/actu/2026-10-25-ecran-3.jpg', 'images/actu/2026-10-25-ecran-4.jpg', 'images/actu/2026-10-25-ecran-5.jpg']
+where id = '60529d7f-eec4-44ee-b86f-23a504dd25cb' and not ('images/actu/2026-10-25-ecran-3.jpg' = any(images));
+-- Le bureau du banquier (2026-10-29) : 2 photos
+update actus set images = images || array['images/actu/2026-10-29-bureau-3.jpg', 'images/actu/2026-10-29-bureau-4.jpg']
+where id = 'b00b4253-3883-4a7d-a75f-8df82d95dddf' and not ('images/actu/2026-10-29-bureau-3.jpg' = any(images));
+-- Un bureau d'accueil qui imprime des billets (2026-10-23) : 10 photos
+update actus set images = images || array['images/actu/2026-10-23-accueil-5.jpg', 'images/actu/2026-10-23-accueil-6.jpg', 'images/actu/2026-10-23-accueil-7.jpg', 'images/actu/2026-10-23-accueil-8.jpg', 'images/actu/2026-10-23-accueil-9.jpg', 'images/actu/2026-10-23-accueil-10.jpg', 'images/actu/2026-10-23-accueil-11.jpg', 'images/actu/2026-10-23-accueil-12.jpg', 'images/actu/2026-10-23-accueil-13.jpg', 'images/actu/2026-10-23-accueil-14.jpg']
+where id = '2b030ee6-0728-4b7f-a7c7-77a7bc26881e' and not ('images/actu/2026-10-23-accueil-5.jpg' = any(images));
+-- On dessine à la banque (2026-10-21) : 13 photos
+update actus set images = images || array['images/actu/2026-10-21-tables-6.jpg', 'images/actu/2026-10-21-tables-7.jpg', 'images/actu/2026-10-21-tables-8.jpg', 'images/actu/2026-10-21-tables-9.jpg', 'images/actu/2026-10-21-tables-10.jpg', 'images/actu/2026-10-21-tables-11.jpg', 'images/actu/2026-10-21-tables-12.jpg', 'images/actu/2026-10-21-tables-13.jpg', 'images/actu/2026-10-21-tables-14.jpg', 'images/actu/2026-10-21-tables-15.jpg', 'images/actu/2026-10-21-tables-16.jpg', 'images/actu/2026-10-21-tables-17.jpg', 'images/actu/2026-10-21-tables-18.jpg']
+where id = '32ae432d-cbc4-460f-b692-c6ee27cce4f9' and not ('images/actu/2026-10-21-tables-6.jpg' = any(images));
+-- Une table pleine de billets (2026-10-23) : 29 photos
+update actus set images = images || array['images/actu/2026-10-23-table-9.jpg', 'images/actu/2026-10-23-table-10.jpg', 'images/actu/2026-10-23-table-11.jpg', 'images/actu/2026-10-23-table-12.jpg', 'images/actu/2026-10-23-table-13.jpg', 'images/actu/2026-10-23-table-14.jpg', 'images/actu/2026-10-23-table-15.jpg', 'images/actu/2026-10-23-table-16.jpg', 'images/actu/2026-10-23-table-17.jpg', 'images/actu/2026-10-23-table-18.jpg', 'images/actu/2026-10-23-table-19.jpg', 'images/actu/2026-10-23-table-20.jpg', 'images/actu/2026-10-23-table-21.jpg', 'images/actu/2026-10-23-table-22.jpg', 'images/actu/2026-10-23-table-23.jpg', 'images/actu/2026-10-23-table-24.jpg', 'images/actu/2026-10-23-table-25.jpg', 'images/actu/2026-10-23-table-26.jpg', 'images/actu/2026-10-23-table-27.jpg', 'images/actu/2026-10-23-table-28.jpg', 'images/actu/2026-10-23-table-29.jpg', 'images/actu/2026-10-23-table-30.jpg', 'images/actu/2026-10-23-table-31.jpg', 'images/actu/2026-10-23-table-32.jpg', 'images/actu/2026-10-23-table-33.jpg', 'images/actu/2026-10-23-table-34.jpg', 'images/actu/2026-10-23-table-35.jpg', 'images/actu/2026-10-23-table-36.jpg', 'images/actu/2026-10-23-table-37.jpg']
+where id = '8eb66a84-6133-4093-a0d1-137ec445a667' and not ('images/actu/2026-10-23-table-9.jpg' = any(images));
+-- Un pochoir de billet de 5 imprimé en 3D (2026-11-04) : 3 photos
+update actus set images = images || array['images/actu/2026-11-04-pochoir-4.jpg', 'images/actu/2026-11-04-pochoir-5.jpg', 'images/actu/2026-11-04-pochoir-6.jpg']
+where id = 'e4f289c6-a61a-40c6-9489-8f95f6bd90b8' and not ('images/actu/2026-11-04-pochoir-4.jpg' = any(images));
+-- Le billet et son ombre (2026-11-07) : 12 photos
+update actus set images = images || array['images/actu/2026-11-07-ombre-3.jpg', 'images/actu/2026-11-07-ombre-4.jpg', 'images/actu/2026-11-07-ombre-5.jpg', 'images/actu/2026-11-07-ombre-6.jpg', 'images/actu/2026-11-07-ombre-7.jpg', 'images/actu/2026-11-07-ombre-8.jpg', 'images/actu/2026-11-07-ombre-9.jpg', 'images/actu/2026-11-07-ombre-10.jpg', 'images/actu/2026-11-07-ombre-11.jpg', 'images/actu/2026-11-07-ombre-12.jpg', 'images/actu/2026-11-07-ombre-13.jpg', 'images/actu/2026-11-07-ombre-14.jpg']
+where id = 'e5d497da-2929-4c40-b094-8faf2f3f8a0a' and not ('images/actu/2026-11-07-ombre-3.jpg' = any(images));
+-- Tour de la salle (2026-11-02) : 35 photos
+update actus set images = images || array['images/actu/2026-11-02-salle-6.jpg', 'images/actu/2026-11-02-salle-7.jpg', 'images/actu/2026-11-02-salle-8.jpg', 'images/actu/2026-11-02-salle-9.jpg', 'images/actu/2026-11-02-salle-10.jpg', 'images/actu/2026-11-02-salle-11.jpg', 'images/actu/2026-11-02-salle-12.jpg', 'images/actu/2026-11-02-salle-13.jpg', 'images/actu/2026-11-02-salle-14.jpg', 'images/actu/2026-11-02-salle-15.jpg', 'images/actu/2026-11-02-salle-16.jpg', 'images/actu/2026-11-02-salle-17.jpg', 'images/actu/2026-11-02-salle-18.jpg', 'images/actu/2026-11-02-salle-19.jpg', 'images/actu/2026-11-02-salle-20.jpg', 'images/actu/2026-11-02-salle-21.jpg', 'images/actu/2026-11-02-salle-22.jpg', 'images/actu/2026-11-02-salle-23.jpg', 'images/actu/2026-11-02-salle-24.jpg', 'images/actu/2026-11-02-salle-25.jpg', 'images/actu/2026-11-02-salle-26.jpg', 'images/actu/2026-11-02-salle-27.jpg', 'images/actu/2026-11-02-salle-28.jpg', 'images/actu/2026-11-02-salle-29.jpg', 'images/actu/2026-11-02-salle-30.jpg', 'images/actu/2026-11-02-salle-31.jpg', 'images/actu/2026-11-02-salle-32.jpg', 'images/actu/2026-11-02-salle-33.jpg', 'images/actu/2026-11-02-salle-34.jpg', 'images/actu/2026-11-02-salle-35.jpg', 'images/actu/2026-11-02-salle-36.jpg', 'images/actu/2026-11-02-salle-37.jpg', 'images/actu/2026-11-02-salle-38.jpg', 'images/actu/2026-11-02-salle-39.jpg', 'images/actu/2026-11-02-salle-40.jpg']
+where id = 'b41d7e71-27ee-4ad2-b9f1-2a2b19b6b496' and not ('images/actu/2026-11-02-salle-6.jpg' = any(images));
+-- La salle en jaune (2026-11-06) : 1 photos
+update actus set images = images || array['images/actu/2026-11-06-jaune-5.jpg']
+where id = '1fa594b5-9787-4e00-8c81-3d7e0e4e0e4b' and not ('images/actu/2026-11-06-jaune-5.jpg' = any(images));
+insert into actus (date_actu, titre, texte, images, publie, auteur, en_lettre_at)
+select date '2026-09-22', 'La classe, école Picasso', null, array['images/actu/2026-09-22-picasso-classe-1.jpg', 'images/actu/2026-09-22-picasso-classe-2.jpg', 'images/actu/2026-09-22-picasso-classe-3.jpg', 'images/actu/2026-09-22-picasso-classe-4.jpg'], true, null, now()
+where not exists (select 1 from actus a where a.titre = 'La classe, école Picasso');
+insert into actus (date_actu, titre, texte, images, publie, auteur, en_lettre_at)
+select date '2026-09-27', 'La banque installée (Photaumnales)', null, array['images/actu/2026-09-27-photaumnales-1.jpg', 'images/actu/2026-09-27-photaumnales-2.jpg'], true, null, now()
+where not exists (select 1 from actus a where a.titre = 'La banque installée (Photaumnales)');
+insert into actus (date_actu, titre, texte, images, publie, auteur, en_lettre_at)
+select date '2026-09-28', 'Rendez-vous aux Lucioles', null, array['images/actu/2026-09-28-lucioles-rdv-1.jpg', 'images/actu/2026-09-28-lucioles-rdv-2.jpg'], true, null, now()
+where not exists (select 1 from actus a where a.titre = 'Rendez-vous aux Lucioles');
+insert into actus (date_actu, titre, texte, images, publie, auteur, en_lettre_at)
+select date '2026-10-01', 'La banque, autres vues', null, array['images/actu/2026-10-01-vues-1.jpg', 'images/actu/2026-10-01-vues-2.jpg', 'images/actu/2026-10-01-vues-3.jpg', 'images/actu/2026-10-01-vues-4.jpg'], true, null, now()
+where not exists (select 1 from actus a where a.titre = 'La banque, autres vues');
