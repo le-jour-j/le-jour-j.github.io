@@ -74,13 +74,13 @@ export const PAGES = [
     path: "/senrichir",
     title: "S'enrichir : planches de billets à imprimer | Banque Fantôme",
     description:
-      "834 planches A4 de billets dessinés en atelier, de 5 à 500 €, et chaque billet dessiné dans l'atelier, à taille réelle : à télécharger, imprimer et découper pour jouer sur papier.",
+      "1 429 planches A4 de billets dessinés en atelier, de 5 à 500 €, et chaque billet dessiné dans l'atelier, à taille réelle : à télécharger, imprimer et découper pour jouer sur papier.",
     priority: "0.7",
     contenu: `
       <h1>S'enrichir</h1>
       <p>Fabriquez votre monnaie : téléchargez une planche, imprimez-la, découpez vos billets et jouez avec, en vrai papier.</p>
       <h2>Planches à imprimer</h2>
-      <p>834 planches A4 de billets dessinés en atelier, de 5 à 500 € : chaque planche reprend un seul dessin, à taille réelle, avec traits de coupe. À télécharger en PDF, imprimer et découper.</p>
+      <p>1 429 planches A4 de billets dessinés en atelier, de 5 à 500 € : chaque planche reprend un seul dessin, à taille réelle, avec traits de coupe. À télécharger en PDF, imprimer et découper.</p>
       <h2>Cours des devises</h2>
       <p>Le cours des monnaies fabriquées par les comptes de la banque.</p>
       <h2>Le coffre de la banque</h2>
