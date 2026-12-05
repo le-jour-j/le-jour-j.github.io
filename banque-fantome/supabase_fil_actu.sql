@@ -315,3 +315,18 @@ select date '2026-11-27', 'Des billets de 100 à la médiathèque',
 Sur la table : des pochoirs de billets de 50 et de 500, des pots de crayons, et des liasses de billets déjà dessinés, tenues par un élastique.',
   array['images/actu/2026-11-27-mediatheque-1.jpg', 'images/actu/2026-11-27-mediatheque-2.jpg', 'images/actu/2026-11-27-mediatheque-3.jpg', 'images/actu/2026-11-27-mediatheque-4.jpg'], true, null, now() + interval '1 second'
 where not exists (select 1 from actus a where a.titre = 'Des billets de 100 à la médiathèque');
+
+-- 15. Actus du 01/12 (premier soir à la médiathèque Argentine) et du 04/12 (Jean Macé, grands chèques à la craie),
+--     photos de l'arrivage du 05/12, rangées sur le Drive CLEA. Jiiji, 05/12 : « Oui, publie », et des pièces
+--     plutôt que des fleurs pour cacher les visages dans les publications en ligne. Elles partent dans la lettre
+--     de la semaine (en_lettre_at vide).
+insert into actus (date_actu, titre, texte, images, publie, auteur, created_at)
+select date '2026-12-01', 'Premier soir à la médiathèque Argentine',
+  'Mardi, premier des quatre soirs de la banque à la médiathèque Argentine. La mallette est ouverte sur la table, pleine de liasses de billets dessinés, à côté d''une boîte de feutres de toutes les couleurs. Trois jeunes remplissent des planches de billets de 100 et de 50. Dehors, la nuit tombe.',
+  array['images/actu/2026-12-01-argentine-1.jpg', 'images/actu/2026-12-01-argentine-2.jpg', 'images/actu/2026-12-01-argentine-3.jpg'], true, null, now()
+where not exists (select 1 from actus a where a.titre = 'Premier soir à la médiathèque Argentine');
+insert into actus (date_actu, titre, texte, images, publie, auteur, created_at)
+select date '2026-12-04', 'De grands chèques sur les ardoises',
+  'Vendredi, deuxième séance avec une classe de l''école Jean Macé. Dans la cour, sur les grandes ardoises fixées au mur de briques, un chèque est tracé à la craie : BF en haut à gauche, une ligne pour le montant, une pour le nom. Posé sur le cadre de chaque ardoise, un petit chèque dessiné : un œil bleu sur l''un, un cheval bleu sur l''autre. En dessous, les élèves les recopient en très grand, jusqu''à recouvrir tout le chèque. Sur un cadre, à la craie : « PAS CHER ».',
+  array['images/actu/2026-12-04-jean-mace-1.jpg', 'images/actu/2026-12-04-jean-mace-2.jpg', 'images/actu/2026-12-04-jean-mace-3.jpg', 'images/actu/2026-12-04-jean-mace-4.jpg'], true, null, now() + interval '1 second'
+where not exists (select 1 from actus a where a.titre = 'De grands chèques sur les ardoises');
