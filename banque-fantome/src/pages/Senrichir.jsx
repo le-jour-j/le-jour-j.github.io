@@ -13,13 +13,16 @@ import { getPublicImageUrl } from '../utils/images'
 import planchesScan1 from '../data/planches.json'
 import planchesScan2 from '../data/planches-scan2.json'
 import planchesScan3 from '../data/planches-scan3.json'
+import planchesScan4 from '../data/planches-scan4.json'
 
 const BASE = import.meta.env.BASE_URL
 // Les planches de SCAN-BILLET-2 (772, 2026-10-13) et SCAN-BILLET-3 (595, 2026-12-05) sont trop
 // lourdes pour ce dépôt : elles vivent dans le dépôt billets-banque-fantome, servi par GitHub Pages
 // sous le même domaine. Numérotées à la suite des séries d'avant, valeur par valeur.
+// SCAN-BILLET-4 (891, 2026-12-25) vit dans billets-banque-fantome-2 : un site GitHub Pages est limité à 1 Go.
 // VITE_DEPOT_BILLETS : pour regarder en local des planches pas encore poussées (jamais posé en ligne).
 const DEPOT_SCAN2 = import.meta.env.VITE_DEPOT_BILLETS || 'https://jeansonpechin.com/billets-banque-fantome/'
+const DEPOT_SCAN4 = import.meta.env.VITE_DEPOT_BILLETS_2 || 'https://jeansonpechin.com/billets-banque-fantome-2/'
 const PAR_PAQUET = 60
 
 // « toutes » : un ordre tiré au hasard à chaque visite (Jiiji, 2026-10-13) ; par coupure, l'ordre des numéros
@@ -32,10 +35,11 @@ function melanger(liste) {
   return l
 }
 
-const PLANCHES = [...planchesScan1, ...planchesScan2, ...planchesScan3].sort((a, b) => a.valeur - b.valeur || a.numero - b.numero)
+const PLANCHES = [...planchesScan1, ...planchesScan2, ...planchesScan3, ...planchesScan4].sort((a, b) => a.valeur - b.valeur || a.numero - b.numero)
 const VALEURS = [...new Set(PLANCHES.map(p => p.valeur))].sort((a, b) => a - b)
-const urlPlanche = p => p.serie >= 2 ? `${DEPOT_SCAN2}pdf/${p.fichier}` : `${BASE}planches/${p.fichier}`
-const urlApercu = (p, f) => p.serie >= 2 ? `${DEPOT_SCAN2}apercus/${f}` : `${BASE}planches/apercus/${f}`
+const depot = p => p.serie >= 4 ? DEPOT_SCAN4 : DEPOT_SCAN2
+const urlPlanche = p => p.serie >= 2 ? `${depot(p)}pdf/${p.fichier}` : `${BASE}planches/${p.fichier}`
+const urlApercu = (p, f) => p.serie >= 2 ? `${depot(p)}apercus/${f}` : `${BASE}planches/apercus/${f}`
 
 export default function Senrichir() {
   const [lightboxIndex, setLightboxIndex] = useState(null)
